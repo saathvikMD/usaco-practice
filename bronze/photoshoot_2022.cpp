@@ -14,58 +14,27 @@ int main() {
 
     cin >> n >> original;
 
-    string s = "";
     string prev = "GG";
+    int swaps = -1;
 
     for (int i = 0; i < n; i += 2) {
         if (original[i] != original[i + 1]) {
             if (original[i] == prev[0] and original[i + 1] == prev[1]) {
                 continue;
             } else {
-                s += original[i];
-                s += original[i + 1];
                 prev = original[i];
                 prev += original[i + 1];
+
+                swaps += 1;
             }
         }
     }
 
-    n = s.length();
-    int swaps = 0;
-
-    while (true) {
-        int latest = -1;
-
-        for (int i = 0; i < n; i += 2) {
-            if (s[i] == 'G' and s[i + 1] == 'H') {
-                latest = i;
-            }
-        }
-
-        if (latest == -1) {
-            break;
-        }
-
-        int front = -1;
-
-        for (int i = 0; i < n; i += 2) {
-            if (s[i] == 'H' and s[i + 1] == 'G') {
-                front = i;
-            } else {
-                break;
-            }
-        }
-
-        if (front != -1) {
-            reverse(s.begin(), s.begin() + front + 2);
-            swaps += 1;
-        }
-
-        reverse(s.begin(), s.begin() + latest + 2);
+    if (prev[0] == 'G') {
         swaps += 1;
     }
 
-    cout << swaps;
+    cout << max(0, swaps);
 
     return 0;
 }
